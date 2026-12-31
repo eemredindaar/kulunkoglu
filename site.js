@@ -27,7 +27,7 @@ function baslat(C) {
       }
       for (const a of [...n.attributes]) {
         if (!a.value.includes('{{')) continue; const t = a.value, ad = a.name;
-        if (ad === 'ref' || ad.startsWith('on')) { const yol = t.replace(/[{}\s]/g, ''); n.removeAttribute(ad); if (ad === 'ref') ref.push(() => al(yol)(n)); else n.addEventListener(ad.slice(2), (e) => { const f = al(yol); if (f) f(e); }); }
+        if (ad === 'ref' || ad.startsWith('data-on-')) { const yol = t.replace(/[{}\s]/g, ''); n.removeAttribute(ad); if (ad === 'ref') ref.push(() => al(yol)(n)); else n.addEventListener(ad.slice(8), (e) => { const f = al(yol); if (f) f(e); }); }
         else isler.push(() => { const y = doldur(t); if (n.getAttribute(ad) !== y) n.setAttribute(ad, y); });
       }
       [...n.childNodes].forEach(gez);
