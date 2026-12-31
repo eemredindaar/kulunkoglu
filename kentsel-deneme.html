@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kentsel dönüşüm | Külünkoğlu İnşaat</title>
 <meta name="description" content="Riskli binanın altı adımda nasıl yenilendiğini animasyonla izleyin.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; script-src 'self' 'sha256-iuliffxOm/TZgyQ8kZUPrk5yB8bCYEL8sztOsvwqD4o=' 'sha256-PuUQYYstC9o/TvqhjkpntfUG7580QeLwJJf97qNDQK4=' 'sha256-puYf5oseqm04pHMceH+jLGtz288pUJ+Lm1OrTMR86p0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; script-src 'self' 'sha256-iuliffxOm/TZgyQ8kZUPrk5yB8bCYEL8sztOsvwqD4o=' 'sha256-PuUQYYstC9o/TvqhjkpntfUG7580QeLwJJf97qNDQK4=' 'sha256-dD99mXac6YIcW9gaahumFMxfRdyb3qYGR+caP9uFnDw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script>if(self!==top){document.documentElement.style.display='none';try{top.location.replace(location.href)}catch(e){self.stop()}}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
@@ -270,7 +270,7 @@ class Component extends DCLogic {
       const t = v.currentTime, s = C(t / ST, 0, 5.999), i = mode ? k = Math.floor(s + .002) : k, u = C(t - i * ST, 0, ST);
       li.forEach((e, n) => { e.classList.toggle('on', n === i); e.querySelector('button').setAttribute('aria-expanded', n === i); e.classList.toggle('nx', !mode && n === done + 1); }); nb.forEach((e, n) => { e.classList.toggle('on', n === i); e.classList.toggle('nx', !mode && n === done + 1); });
       sg.forEach((e, n) => { e.style.transform = 'scaleX(' + (n < i ? 1 : n > i ? 0 : C(u / (ST - .1), 0, 1)) + ')'; });
-      const c = info[i](u); if (c[0] !== seen) chip.classList.toggle('on', seen = c[0]); if (c[0] && key !== c[1] + c[2]) { key = c[1] + c[2]; cb.textContent = c[1]; cs.textContent = c[2]; } ci.style.transform = 'scaleX(' + c[3].toFixed(3) + ')'; chip.classList.toggle('rd', i === 0);
+      const c = info[i](u); if (c[0] !== seen) chip.classList.toggle('on', seen = c[0]); if (c[0] && key !== c[1] + c[2]) { key = c[1] + c[2]; cb.textContent = c[1]; cs.textContent = c[2]; } ci.style.transform = 'scaleX(' + c[3].toFixed(3) + ')';
       pb.classList.toggle('go', !!mode); pb.setAttribute('aria-label', mode ? 'Durdurun' : done > 4 ? 'Baştan izleyin' : done >= 0 ? 'Devam edin' : 'Baştan sona izleyin');
     };
     const halt = () => { mode = ''; v.pause(); cancelAnimationFrame(raf); raf = 0; paint(); };
